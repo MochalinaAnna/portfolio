@@ -17,7 +17,7 @@ if (zoom) {
   let current = 0;
   function magnify(active) {
     viewer.classList.toggle('large', active);
-    scale.textContent = active ? '−' : '+';
+    scale.classList.toggle('magnified',active);
     scale.setAttribute('aria-label', active ? 'Уменьшить экран' : 'Увеличить экран');
     viewer.scrollTo(0,0);
   }
@@ -109,7 +109,7 @@ function animate(now) {
 }
 function syncSky() {
   cancelAnimationFrame(frame);
-  motion.textContent = enabled ? '✦ Выключить звёзды' : '✦ Включить звёзды';
+  motion.querySelector('span').textContent = enabled ? 'Выключить звёзды' : 'Включить звёзды';
   motion.setAttribute('aria-pressed',String(enabled));
   canvas.hidden = !enabled;
   if (enabled && !document.hidden && !zoom?.open) frame = requestAnimationFrame(animate);
