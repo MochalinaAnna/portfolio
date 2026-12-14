@@ -29,7 +29,7 @@ figcaption h3{margin-top:14px}
 .tones{display:flex;gap:10px;margin:24px 0 12px}
 .tones button{flex:1;font-size:14px;font-weight:500}
 .tones button:before{display:block;content:"";height:clamp(64px,9vw,115px);border-radius:12px;background:var(--tone);margin-bottom:10px}
-.end{background:var(--light);margin-bottom:28px}
+.end{margin-bottom:28px}
 @media(hover:hover){.tones button:hover{text-decoration:underline}.walk button:hover{background:var(--sky);color:var(--ink)}}
 @media(max-width:800px){
 .brief,.steps,.samples,figure:not([hidden]){grid-template-columns:1fr}
