@@ -10,7 +10,7 @@ document.querySelectorAll('dialog').forEach(dialog => {
 
 // Images can also be opened directly when JavaScript is unavailable.
 if (zoom) {
-  const gallery = [...document.querySelectorAll('.gallery a')];
+  let gallery = [];
   const viewer = zoom.querySelector('.viewer');
   const photo = viewer.querySelector('img');
   const scale = zoom.querySelector('#scale');
@@ -25,14 +25,19 @@ if (zoom) {
     current = (index + gallery.length) % gallery.length;
     magnify(false);
     photo.src = gallery[current].href;
-    photo.alt = gallery[current].querySelector('img').alt;
+    photo.alt = gallery[current].querySelector('img').alt || gallery[current].textContent.trim();
+    viewer.classList.toggle('full-layout', gallery[current].parentElement.classList.contains('layouts'));
     zoom.querySelector('output').value = (current + 1) + ' / ' + gallery.length;
     if (!zoom.open) zoom.showModal();
   }
-  gallery.forEach((a,i) => a.onclick = e => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    display(i);
+  document.querySelectorAll('.gallery, .layouts').forEach(group => {
+    const links = [...group.querySelectorAll('a')];
+    links.forEach((a,i) => a.onclick = e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      gallery = links;
+      display(i);
+    });
   });
   zoom.querySelector('#prev').onclick = () => display(current-1);
   zoom.querySelector('#forward').onclick = () => display(current+1);
