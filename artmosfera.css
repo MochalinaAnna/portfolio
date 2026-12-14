@@ -1,7 +1,7 @@
 article{--space:clamp(42px,6vw,78px);--pad:clamp(20px,3vw,38px)}
 article h2{font-size:clamp(32px,3.75vw,48px);color:var(--wine);line-height:1.1}
 article h3{line-height:1.12;font-size:clamp(25px,2.45vw,32px);margin-bottom:14px}
-article p{line-height:1.53}
+article p{line-height:1.55}
 article p+p{margin-top:1em}
 .brief,.samples{display:grid;gap:var(--pad);grid-template-columns:1fr 2fr}
 .brief{padding:var(--pad);background:white;border-radius:var(--r)}
@@ -10,7 +10,14 @@ article p+p{margin-top:1em}
 .chapter,.end{margin-top:var(--space)}
 .steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--pad);margin:30px 0 0;padding:0;counter-reset:stage}
 .steps li{counter-increment:stage;border-top:1px solid #6b0b0c50;padding-top:18px}
-.steps li:before{content:counter(stage,decimal-leading-zero);display:grid;place-items:center;width:44px;height:44px;background:var(--sky);color:var(--wine);border-radius:50%;font-size:15px;margin-bottom:24px}
+.steps h3{display:flex;align-items:baseline;gap:.4em;font-size:clamp(22px,2.25vw,29px)}
+.steps h3::before{content:counter(stage,decimal-leading-zero);color:var(--wine);font-variant-numeric:tabular-nums}
+@media(min-width:901px){
+.steps li{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:14px}
+.steps h3{margin:0}
+.samples>div{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;align-content:start}
+.crop{grid-row:3/6;align-self:start}
+}
 .walk>div{display:flex;background:white;width:fit-content;border-radius:60px;padding:4px;margin-top:26px}
 .walk button{padding:0 clamp(12px,3vw,32px);min-height:44px;font-size:15px;border-radius:99px}
 .walk [aria-pressed=true]{background:var(--ink);color:var(--paper)}
@@ -22,28 +29,29 @@ figure+figure:not([hidden]){margin-top:26px}
 .gallery a img{border-radius:0}
 figcaption{max-width:36ch}
 figcaption h3{margin-top:14px}
-.design{background:#f3e9de;border-radius:var(--r);padding:var(--pad)}
+.design{background:white;border-radius:var(--r);padding:var(--pad)}
 .samples{grid-template-columns:1fr 1fr;margin-top:32px}
-.crop{aspect-ratio:625/531;overflow:hidden;border-radius:16px;margin-top:22px}
-.crop img{width:232%;transform:translate(-50.69%,-17.03%)}
+.crop{aspect-ratio:625/531;overflow:hidden;border-radius:16px;margin-top:24px}
+.crop img{width:232%;position:relative;left:-117.6%;top:-46.9%}
 .tones{display:flex;gap:10px;margin:24px 0 12px}
 .tones button{flex:1;font-size:14px;font-weight:500}
 .tones button:before{display:block;content:"";height:clamp(64px,9vw,115px);border-radius:12px;background:var(--tone);margin-bottom:10px}
 .end{margin-bottom:28px}
 @media(hover:hover){.tones button:hover{text-decoration:underline}.walk button:hover{background:var(--sky);color:var(--ink)}}
-@media(max-width:800px){
+@media(max-width:900px){
 .brief,.steps,.samples,figure:not([hidden]){grid-template-columns:1fr}
-.steps li{display:grid;grid-template-columns:40px 1fr;gap:10px 14px;align-items:center}
-.steps li:before{margin:0;width:40px;height:40px}
-.steps p{grid-column:1/-1}.steps h3{margin:0}
+.steps h3{font-size:clamp(21px,5.9vw,26px);margin-bottom:10px}
 .tag{margin-top:10px}
 .walk>div{width:100%}.walk button{flex:1;font-size:14px;padding:0 4px}
 figcaption{max-width:100%}
 .samples{gap:32px}
 .tones button{font-size:12px}
 }
-.actions{margin-top:30px;display:grid;grid-template-columns:42% 1fr;gap:16px;align-items:center}
+.actions{margin-top:24px;display:grid;grid-template-columns:42% 1fr;gap:16px;align-items:start}
 .actions p{font-size:15px}
 .actions div{overflow:hidden;border-radius:10px;aspect-ratio:237/125}
-.actions img{width:611.815%;transform:translate(-10.13%,-38.92%)}
-@media(max-width:1080px){.actions{grid-template-columns:1fr}.actions div{max-width:225px}.actions p{font-size:inherit}}
+.actions img{width:611.815%;position:relative;left:-61.98%;top:-421.6%}
+@media(max-width:1100px){.actions{grid-template-columns:1fr}.actions div{max-width:225px}.actions p{font-size:inherit}}
+.chapter:not(.design){padding-inline:var(--pad)}
+@media(max-width:900px){.chapter:not(.design){padding-inline:0}}
+@media(min-width:901px) and (max-width:1100px){.steps h3{font-size:21px}}

@@ -142,7 +142,13 @@ dialog[open]{animation:appear .25s ease-out}
 #zoom button{width:44px;height:44px;border-radius:50%;line-height:0}
 #scale.magnified .vertical{display:none}
 .star{fill:currentColor;stroke:none}
-p{text-wrap:pretty}
+p{text-align:left;text-wrap:pretty;line-height:1.55}
+h1,h2,h3{text-wrap:balance}
+.row,.info{align-items:start}
+.row{background:white}
+.row p,.info p,.brief p{max-width:70ch}
+@media(max-width:680px){.row{min-height:0}.info .arrow{align-self:center}}
+@media(min-width:681px){.row p{padding-top:3px}}
 @media(max-width:680px){.diagonal{width:18px;height:18px}}
 @media(hover:hover) and (pointer:fine){
  .card:hover .arrow{transform:rotate(45deg)}
