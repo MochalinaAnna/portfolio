@@ -1,0 +1,7 @@
+.case-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pad);margin-top:24px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.gallery a{aspect-ratio:auto}
+.layouts img{aspect-ratio:760/430;object-fit:cover;object-position:top}
+#layouts{margin-bottom:32px}
+@media(max-width:680px){.gallery,.case-details{grid-template-columns:1fr}}
+.case-fonts{margin-top:24px}
